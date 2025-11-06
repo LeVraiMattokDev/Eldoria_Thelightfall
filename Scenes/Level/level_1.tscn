@@ -273,7 +273,7 @@ drag_top_margin = 0.5
 script = ExtResource("5_knogg")
 
 [node name="Player" parent="." instance=ExtResource("5_uoico")]
-position = Vector2(67, 154)
+position = Vector2(65, 180)
 collision_mask = 19
 gravity = 30
 jump_force = 600
