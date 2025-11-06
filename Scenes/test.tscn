@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://w8vcpbvbxeg6"]
+
+[ext_resource type="Script" uid="uid://cs5ivd3wlndvr" path="res://Script/test.gd" id="1_8od7v"]
+[ext_resource type="Texture2D" uid="uid://bpfnwvngvvgw6" path="res://Sprites/Player/test_chat.png" id="1_lc1oi"]
+
+[sub_resource type="Animation" id="Animation_8od7v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_lc1oi"]
+resource_name = "test"
+length = 0.24
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qc4db"]
+_data = {
+&"RESET": SubResource("Animation_8od7v"),
+&"test": SubResource("Animation_lc1oi")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8od7v"]
+size = Vector2(343.31293, 545.2605)
+
+[node name="chat" type="CharacterBody2D"]
+script = ExtResource("1_8od7v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lc1oi")
+hframes = 3
+vframes = 3
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qc4db")
+}
+autoplay = "test"
+speed_scale = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7.042137, 124.999695)
+rotation = 1.5683917
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_8od7v")

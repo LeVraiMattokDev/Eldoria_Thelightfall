@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://7qxs0urmu8oc"]
+
+[ext_resource type="Script" uid="uid://clkkha0k8g71q" path="res://Script/ennemy.gd" id="1_7x41g"]
+[ext_resource type="Texture2D" uid="uid://bpfnwvngvvgw6" path="res://Sprites/Player/test_chat.png" id="2_7m84r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuoj0"]
+size = Vector2(42, 32)
+
+[sub_resource type="Animation" id="Animation_0qpf8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_4l8xw"]
+resource_name = "walk"
+length = 0.205
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x6u7x"]
+_data = {
+&"RESET": SubResource("Animation_0qpf8"),
+&"walk": SubResource("Animation_4l8xw")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_7x41g")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_7m84r")
+hframes = 3
+vframes = 3
+frame = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(359.60785, 186.43427)
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3, 4)
+shape = SubResource("RectangleShape2D_xuoj0")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_x6u7x")
+}
+speed_scale = 0.3
+
+[connection signal="area_shape_exited" from="Area2D" to="." method="_on_area_2d_area_shape_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

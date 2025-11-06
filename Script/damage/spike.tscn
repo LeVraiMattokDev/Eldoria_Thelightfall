@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3 uid="uid://1c0o2fc32uru"]
+
+[ext_resource type="Script" uid="uid://bdlnkryi2bkrr" path="res://Script/damage/spike.gd" id="1_s1upq"]
+[ext_resource type="Texture2D" uid="uid://cvnh6583yu8ax" path="res://Sprites/Interactables/spikes_spritesheet.png" id="2_qdpqr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbljb"]
+size = Vector2(16, 10)
+
+[sub_resource type="Animation" id="Animation_1t1uv"]
+resource_name = "Active"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+
+[sub_resource type="Animation" id="Animation_114t1"]
+resource_name = "Unactive"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_jp1cy"]
+resource_name = "Active_Anim"
+length = 2.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6066255, 0.6333334, 0.6666667, 0.70000005, 0.73333335, 0.7666667, 1.7927221, 1.8333334, 1.8666668, 1.9000001, 1.9333334, 1.9666668, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 5, 4, 3, 2, 1, 0, 0, 1, 2, 3, 4, 5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5918592, 0.62108684, 1.9217157, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, true, true]
+}
+
+[sub_resource type="Animation" id="Animation_nuxj7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aw2ua"]
+_data = {
+&"Active": SubResource("Animation_1t1uv"),
+&"Active_Anim": SubResource("Animation_jp1cy"),
+&"RESET": SubResource("Animation_nuxj7"),
+&"Unactive": SubResource("Animation_114t1")
+}
+
+[node name="Spike" type="Area2D"]
+collision_layer = 32
+script = ExtResource("1_s1upq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_qdpqr")
+hframes = 7
+frame = 5
+
+[node name="hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_nbljb")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_aw2ua")
+}
+autoplay = "Active"
+speed_scale = 0.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

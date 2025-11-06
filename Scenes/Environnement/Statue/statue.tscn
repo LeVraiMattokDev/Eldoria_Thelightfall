@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://2f7178bs8iqr"]
+
+[ext_resource type="Texture2D" uid="uid://ybddxycr1vbc" path="res://Sprites/Environment/2d_metroidvania_serie_mockup_1_tileset.png" id="1_266jg"]
+
+[node name="Statue" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+texture = ExtResource("1_266jg")
+region_enabled = true
+region_rect = Rect2(64, 112, 16, 16)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("1_266jg")
+region_enabled = true
+region_rect = Rect2(96, 112, 16, 16)
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(0, 10)
+texture = ExtResource("1_266jg")
+region_enabled = true
+region_rect = Rect2(5, 105, 22, 24)
