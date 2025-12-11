@@ -398,4 +398,4 @@ z_index = -5
 position = Vector2(655, 125)
 
 [node name="jump_boost" parent="Coin_Boost" instance=ExtResource("12_mt3j2")]
-position = Vector2(627, 128)
+position = Vector2(12, -323)

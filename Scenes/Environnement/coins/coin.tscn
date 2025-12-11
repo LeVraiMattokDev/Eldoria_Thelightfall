@@ -9,7 +9,7 @@
 resource_name = "Active"
 length = 0.2
 loop_mode = 1
-step = 0.033
+step = 0.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -110,6 +110,7 @@ frame = 1
 shape = SubResource("CircleShape2D_x0fvr")
 
 [node name="anim" type="AnimationPlayer" parent="."]
+editor_description = "a coin"
 libraries = {
 &"": SubResource("AnimationLibrary_0gx2m")
 }
